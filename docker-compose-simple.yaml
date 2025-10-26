@@ -1,0 +1,49 @@
+﻿version: '3.9'
+services:
+  relayer:
+    image: openzeppelin/openzeppelin-relayer:latest
+    ports:
+      - 8080:8080/tcp
+    environment:
+      REDIS_URL: redis://redis:6379
+      RATE_LIMIT_REQUESTS_PER_SECOND: 10
+      RATE_LIMIT_BURST: 50
+      WEBHOOK_SIGNING_KEY: cardify-relay-webhook-1234567890abcdefghijklmnopqrstuvwxyz1234567890abcdefghijklmnopqrstuvwxyz
+      API_KEY: cardify-relayer-1234567890abcdefghijklmnopqrstuvwxyz
+      KEYSTORE_PASSPHRASE: test
+      RELAYER_NETWORK: base-sepolia
+      RELAYER_KEY: 0x2785b92a7aaa887dcb2ee587eee69fc66a57074891003442d28a0858fbe91873
+      RELAYER_RPC_URL: https://sepolia.base.org
+    security_opt:
+      - no-new-privileges
+    networks:
+      - relayer-network
+    volumes:
+      - ./config:/app/config/
+    depends_on:
+      - redis
+    restart: on-failure:5
+  redis:
+    image: redis:bookworm
+    ports:
+      - 6379:6379/tcp
+    security_opt:
+      - no-new-privileges
+    volumes:
+      - redis_data:/data
+    command:
+      - redis-server
+      - --appendonly
+      - 'yes'
+      - --save
+      - '60'
+      - '1'
+    networks:
+      - relayer-network
+    restart: on-failure:5
+networks:
+  relayer-network:
+    driver: bridge
+volumes:
+  redis_data:
+    driver: local

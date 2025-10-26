@@ -1,0 +1,12 @@
+{
+  "id": "base-sepolia-custom",
+  "name": "Base Sepolia Custom",
+  "network": "base-sepolia",
+  "signer_id": "44e2dbe4-a5da-4251-938f-7074443657cf",
+  "notification_id": "notification-example",
+  "network_type": "evm",
+  "paused": false,
+  "policies": {
+    "min_balance": 0
+  }
+}

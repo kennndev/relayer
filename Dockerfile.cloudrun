@@ -1,0 +1,11 @@
+# Cloud Run Dockerfile
+FROM openzeppelin/openzeppelin-relayer:latest
+
+# Copy your config
+COPY config/ /app/config/
+
+# Expose port (Cloud Run uses PORT env var)
+EXPOSE 8080
+
+# Start the relayer
+CMD ["/app/openzeppelin-relayer"]

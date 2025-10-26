@@ -1,0 +1,30 @@
+version: '3.9'
+services:
+  relayer:
+    build:
+      context: .
+      dockerfile: Dockerfile.cloudrun
+    environment:
+      # Database (Cloud Run uses Cloud SQL or external Redis)
+      REDIS_URL: redis://your-redis-instance:6379
+      
+      # Rate Limiting
+      RATE_LIMIT_REQUESTS_PER_SECOND: 100
+      RATE_LIMIT_BURST: 500
+      
+      # Security
+      API_KEY: cardify-relayer-production-1234567890abcdefghijklmnopqrstuvwxyz
+      KEYSTORE_PASSPHRASE: test
+      
+      # Network Configuration
+      RELAYER_NETWORK: base-sepolia
+      RELAYER_RPC_URL: https://sepolia.base.org
+      
+      # Webhook Configuration
+      WEBHOOK_SIGNING_KEY: cardify-relay-webhook-1234567890abcdefghijklmnopqrstuvwxyz1234567890abcdefghijklmnopqrstuvwxyz
+      
+      # Cloud Run specific
+      PORT: 8080
+      
+    ports:
+      - "8080:8080"

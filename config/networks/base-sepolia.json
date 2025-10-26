@@ -1,0 +1,22 @@
+{
+  "networks": [
+    {
+      "average_blocktime_ms": 2000,
+      "chain_id": 84532,
+      "explorer_urls": [
+        "https://sepolia.basescan.org"
+      ],
+      "features": [
+        "eip1559"
+      ],
+      "is_testnet": true,
+      "network": "base-sepolia",
+      "required_confirmations": 1,
+      "rpc_urls": [
+        "https://sepolia.base.org"
+      ],
+      "symbol": "ETH",
+      "type": "evm"
+    }
+  ]
+}
